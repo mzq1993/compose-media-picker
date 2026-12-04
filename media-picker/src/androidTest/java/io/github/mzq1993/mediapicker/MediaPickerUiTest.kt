@@ -81,7 +81,7 @@ class MediaPickerUiTest {
 
         val firstSelection =
             composeRule.onNodeWithTag(
-                MediaPickerTestTags.mediaItem(first.id),
+                MediaPickerTestTags.mediaItemSelection(first.id),
                 useUnmergedTree = true,
             )
         firstSelection.assertIsOn()
