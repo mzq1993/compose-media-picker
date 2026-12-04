@@ -7,6 +7,16 @@
 Photo Picker、Android 媒体权限、Android 14 部分照片授权、国际化、视频缩略图和
 已选媒体的连续预览。
 
+<p align="center">
+  <a href="docs/images/picker-photos.png"><img src="docs/images/picker-photos.png" width="31%" alt="图片多选与已选状态"></a>
+  <a href="docs/images/picker-videos.png"><img src="docs/images/picker-videos.png" width="31%" alt="视频分类与缩略图"></a>
+  <a href="docs/images/picker-permission.png"><img src="docs/images/picker-permission.png" width="31%" alt="Android 14 部分照片授权"></a>
+</p>
+
+<p align="center">
+  <sub>图片与视频选择 &nbsp;·&nbsp; 视频缩略图 &nbsp;·&nbsp; Android 14 部分访问</sub>
+</p>
+
 [English README](README.md)
 
 ## 功能

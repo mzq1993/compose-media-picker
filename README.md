@@ -9,6 +9,16 @@ It handles Android media permissions, Android 14 partial access, camera capture,
 system Photo Picker, localized UI, video thumbnails and a
 selected-only multi-item preview.
 
+<p align="center">
+  <a href="docs/images/picker-photos.png"><img src="docs/images/picker-photos.png" width="31%" alt="Photo grid with multi-selection"></a>
+  <a href="docs/images/picker-videos.png"><img src="docs/images/picker-videos.png" width="31%" alt="Video grid with thumbnails"></a>
+  <a href="docs/images/picker-permission.png"><img src="docs/images/picker-permission.png" width="31%" alt="Android 14 partial media access"></a>
+</p>
+
+<p align="center">
+  <sub>Photo and video selection &nbsp;·&nbsp; Video thumbnails &nbsp;·&nbsp; Android 14 partial access</sub>
+</p>
+
 [中文说明](README.zh-CN.md)
 
 ## Features
