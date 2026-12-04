@@ -129,7 +129,7 @@ private fun SampleApp() {
                             fontWeight = FontWeight.SemiBold,
                         )
                         Text(
-                            text = "Photos, videos, files and Android 14 access",
+                            text = "Photos, videos and Android 14 access",
                             color = Color(0xFF7A8581),
                             fontSize = 12.sp,
                         )
@@ -152,7 +152,7 @@ private fun SampleApp() {
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = "The sample opens the production picker with a limit of nine items. " +
-                                "Camera capture, system photo picker and document selection are all enabled.",
+                                "Camera capture and the system photo picker are both enabled.",
                             color = Color(0xFF7A8581),
                             fontSize = 13.sp,
                             lineHeight = 19.sp,

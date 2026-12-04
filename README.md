@@ -1,5 +1,6 @@
 # Compose Media Picker
 
+[![CI](https://github.com/mzq1993/compose-media-picker/actions/workflows/ci.yml/badge.svg)](https://github.com/mzq1993/compose-media-picker/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-6.0%2B-3DDC84.svg)](https://developer.android.com)
 
@@ -59,7 +60,7 @@ dependencyResolutionManagement {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.mzq1993.compose-media-picker:media-picker:v0.1.0")
+    implementation("com.github.mzq1993:compose-media-picker:v0.1.0")
 }
 ```
 

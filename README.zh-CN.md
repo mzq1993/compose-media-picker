@@ -49,7 +49,7 @@ dependencyResolutionManagement {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.mzq1993.compose-media-picker:media-picker:v0.1.0")
+    implementation("com.github.mzq1993:compose-media-picker:v0.1.0")
 }
 ```
 
