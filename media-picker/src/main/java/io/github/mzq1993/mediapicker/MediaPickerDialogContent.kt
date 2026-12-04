@@ -8,7 +8,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -158,6 +157,8 @@ private fun MediaPickerScreen(session: MediaPickerSession) {
                 title = stringResource(R.string.media_picker_title),
                 limitText = stringResource(R.string.media_picker_limit, config.maxSelection),
                 onBack = { session.handleBack() },
+                onPreview = { session.openSelectedPreview() },
+                previewEnabled = session.selected.isNotEmpty(),
             )
             PickerTabs(
                 tabs = tabs,
@@ -224,6 +225,8 @@ private fun PickerHeader(
     title: String,
     limitText: String,
     onBack: () -> Unit,
+    onPreview: () -> Unit,
+    previewEnabled: Boolean,
 ) {
     val colors = LocalMediaPickerColors.current
     Row(
@@ -242,7 +245,7 @@ private fun PickerHeader(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(start = 4.dp, end = 12.dp),
+                .padding(start = 4.dp),
         ) {
             Text(
                 text = title,
@@ -260,6 +263,25 @@ private fun PickerHeader(
                 lineHeight = 17.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+            )
+        }
+        TextButton(
+            onClick = onPreview,
+            enabled = previewEnabled,
+            modifier = Modifier
+                .heightIn(min = 40.dp)
+                .testTag(MediaPickerTestTags.PreviewSelectedButton),
+            colors = ButtonDefaults.textButtonColors(
+                contentColor = colors.primary,
+                disabledContentColor = colors.textSecondary.copy(alpha = 0.55f),
+            ),
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.media_picker_preview),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
             )
         }
     }
@@ -941,35 +963,6 @@ private fun SelectionTray(
                 }
             }
             Spacer(modifier = Modifier.width(10.dp))
-            OutlinedButton(
-                onClick = { session.openSelectedPreview() },
-                enabled = session.selected.isNotEmpty(),
-                modifier = Modifier
-                    .heightIn(min = 46.dp)
-                    .testTag(MediaPickerTestTags.PreviewSelectedButton),
-                shape = RoundedCornerShape(16.dp),
-                border = BorderStroke(
-                    width = 1.dp,
-                    color = if (session.selected.isNotEmpty()) {
-                        colors.primary.copy(alpha = 0.32f)
-                    } else {
-                        colors.disabled.copy(alpha = 0.45f)
-                    },
-                ),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    containerColor = colors.surfaceElevated.copy(alpha = 0.72f),
-                    contentColor = colors.primary,
-                    disabledContentColor = colors.textSecondary.copy(alpha = 0.58f),
-                ),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.media_picker_preview),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                )
-            }
             Spacer(modifier = Modifier.width(4.dp))
             Button(
                 onClick = session::complete,

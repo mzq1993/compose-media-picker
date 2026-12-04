@@ -73,7 +73,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "io.github.mzq1993"
                 artifactId = "media-picker"
-                version = "0.1.0"
+                version = "0.1.1"
                 pom {
                     name.set("Compose Media Picker")
                     description.set("A Compose media, photo and video picker for Android.")
