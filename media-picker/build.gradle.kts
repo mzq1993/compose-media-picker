@@ -16,6 +16,10 @@ android {
         vectorDrawables.useSupportLibrary = true
     }
 
+    testOptions {
+        targetSdk = 34
+    }
+
     buildFeatures {
         compose = true
         buildConfig = false

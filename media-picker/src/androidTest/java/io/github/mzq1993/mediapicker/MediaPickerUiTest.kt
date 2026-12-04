@@ -1,6 +1,10 @@
 package io.github.mzq1993.mediapicker
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
+import androidx.core.content.ContextCompat
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -19,6 +23,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -27,6 +32,31 @@ class MediaPickerUiTest {
     val composeRule = createComposeRule()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    @Before
+    fun grantMediaPermissions() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val permissions = when {
+            Build.VERSION.SDK_INT >= 33 -> arrayOf(
+                Manifest.permission.READ_MEDIA_IMAGES,
+                Manifest.permission.READ_MEDIA_VIDEO,
+            )
+            else -> arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
+        }
+        permissions.forEach { permission ->
+            instrumentation.uiAutomation.grantRuntimePermission(
+                instrumentation.targetContext.packageName,
+                permission,
+            )
+        }
+        val missing = permissions.filter {
+            ContextCompat.checkSelfPermission(instrumentation.targetContext, it) !=
+                PackageManager.PERMISSION_GRANTED
+        }
+        check(missing.isEmpty()) {
+            "Media permissions were not granted: ${missing.joinToString()}"
+        }
+    }
 
     @After
     fun tearDown() {
@@ -50,7 +80,10 @@ class MediaPickerUiTest {
         showPicker(session)
 
         val firstSelection =
-            composeRule.onNodeWithTag(MediaPickerTestTags.mediaItemSelection(first.id))
+            composeRule.onNodeWithTag(
+                MediaPickerTestTags.mediaItem(first.id),
+                useUnmergedTree = true,
+            )
         firstSelection.assertIsOn()
         firstSelection.performClick()
         firstSelection.assertIsOff()
@@ -65,7 +98,7 @@ class MediaPickerUiTest {
         composeRule.waitForIdle()
 
         assertEquals(2, result?.items?.size)
-        assertEquals(MediaAccessState.NotRequired, result?.accessState)
+        assertEquals(MediaAccessState.Full, result?.accessState)
     }
 
     @Test
@@ -122,8 +155,16 @@ class MediaPickerUiTest {
             ),
         )
         showPicker(session)
-
-        composeRule.onNodeWithTag(MediaPickerTestTags.mediaItem(first.id)).performClick()
+        check(session.accessState == MediaAccessState.Full) {
+            "Expected full access before tapping a grid item, got ${session.accessState}"
+        }
+        check(session.mediaItems.any { it.id == first.id }) {
+            "Expected the selected item in the grid, got ${session.mediaItems.map { it.id }}"
+        }
+        composeRule.onNodeWithTag(
+            MediaPickerTestTags.mediaItem(first.id),
+            useUnmergedTree = true,
+        ).performClick()
         composeRule.waitForIdle()
 
         assertEquals(1, session.selected.size)
@@ -131,7 +172,10 @@ class MediaPickerUiTest {
         assertEquals(null, session.previewIndex)
         composeRule.onNodeWithTag(MediaPickerTestTags.PreviewDialog).assertDoesNotExist()
 
-        composeRule.onNodeWithTag(MediaPickerTestTags.mediaItem(first.id)).performClick()
+        composeRule.onNodeWithTag(
+            MediaPickerTestTags.mediaItem(first.id),
+            useUnmergedTree = true,
+        ).performClick()
         assertEquals(2, session.selected.size)
 
         composeRule.onNodeWithTag(MediaPickerTestTags.PreviewSelectedButton).performClick()
@@ -215,6 +259,7 @@ class MediaPickerUiTest {
             displayName = name,
             mimeType = if (kind == MediaKind.Image) "image/jpeg" else "video/mp4",
             sizeBytes = 42L,
+            dateAddedMillis = Long.MAX_VALUE,
         )
     }
 }
