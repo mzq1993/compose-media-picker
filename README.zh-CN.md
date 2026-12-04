@@ -8,13 +8,17 @@ Photo Picker、Android 媒体权限、Android 14 部分照片授权、国际化�
 已选媒体的连续预览。
 
 <p align="center">
-  <a href="docs/images/picker-photos.png"><img src="docs/images/picker-photos.png" width="31%" alt="图片多选与已选状态"></a>
-  <a href="docs/images/picker-videos.png"><img src="docs/images/picker-videos.png" width="31%" alt="视频分类与缩略图"></a>
-  <a href="docs/images/picker-permission.png"><img src="docs/images/picker-permission.png" width="31%" alt="Android 14 部分照片授权"></a>
+  <a href="docs/images/picker-photos.png"><img src="docs/images/picker-photos.png" width="48%" alt="图片多选、已选状态与顶部预览入口"></a>
+  <a href="docs/images/picker-videos.png"><img src="docs/images/picker-videos.png" width="48%" alt="视频分类、缩略图与顶部预览入口"></a>
 </p>
 
 <p align="center">
-  <sub>图片与视频选择 &nbsp;·&nbsp; 视频缩略图 &nbsp;·&nbsp; Android 14 部分访问</sub>
+  <a href="docs/images/picker-source.png"><img src="docs/images/picker-source.png" width="48%" alt="不含文件选项的拍照与系统选择弹窗"></a>
+  <a href="docs/images/picker-permission.png"><img src="docs/images/picker-permission.png" width="48%" alt="Android 14 部分照片授权"></a>
+</p>
+
+<p align="center">
+  <sub>图片与视频选择 &nbsp;·&nbsp; 拍摄与系统选择 &nbsp;·&nbsp; Android 14 部分访问</sub>
 </p>
 
 [English README](README.md)
@@ -30,7 +34,7 @@ Photo Picker、Android 媒体权限、Android 14 部分照片授权、国际化�
 - 限制最大/最小选择数量，对主页点选和系统选择器返回结果都做强制限制。
 - 支持初始选中项、允许类型、相机开关、网格列数等配置。
 - 图片加载使用 Coil，并提供占位和淡入过渡；视频缩略图使用有并发上限和磁盘缓存的加载器。
-- 已选媒体才可预览：点击已选缩略图或顶部“选择素材”右侧的“预览”打开完整已选集合。
+- 已选媒体才可预览：点击已选缩略图或顶部“选择素材”右侧带眼睛图标的“预览”打开完整已选集合。
 - 网格单点只做选择/取消选择，不跳转预览。
 - 预览页支持左右滑动切换，图片支持双指缩放，视频仅当前页播放。
 - 明确处理状态栏、导航栏、手势区域、横竖屏及不同宽高比。
@@ -59,7 +63,7 @@ dependencyResolutionManagement {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.mzq1993:compose-media-picker:v0.1.1")
+    implementation("com.github.mzq1993:compose-media-picker:v0.1.2")
 }
 ```
 
@@ -136,7 +140,7 @@ URI 授权通常是临时授权。如果业务需要在当前页面生命周期�
 - 网格单点只选择/取消选择，不打开预览；
 - 右上角圆形选择控件也只改变选择状态；
 - 只有已选媒体可以预览；
-- 点击已选缩略图或顶部“选择素材”栏最右侧的“预览”按钮，会打开全部已选媒体，不受当前分类页签限制；
+- 点击已选缩略图或顶部“选择素材”栏最右侧带眼睛图标的“预览”按钮，会打开全部已选媒体，不受当前分类页签限制；
 - 预览顶部左侧关闭、右侧选择，底部不再提供左右切换按钮；
 - 横向滑动切换已选媒体。
 

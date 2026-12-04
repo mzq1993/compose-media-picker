@@ -10,13 +10,17 @@ system Photo Picker, localized UI, video thumbnails and a
 selected-only multi-item preview.
 
 <p align="center">
-  <a href="docs/images/picker-photos.png"><img src="docs/images/picker-photos.png" width="31%" alt="Photo grid with multi-selection"></a>
-  <a href="docs/images/picker-videos.png"><img src="docs/images/picker-videos.png" width="31%" alt="Video grid with thumbnails"></a>
-  <a href="docs/images/picker-permission.png"><img src="docs/images/picker-permission.png" width="31%" alt="Android 14 partial media access"></a>
+  <a href="docs/images/picker-photos.png"><img src="docs/images/picker-photos.png" width="48%" alt="Photo grid with multi-selection and the header Preview action"></a>
+  <a href="docs/images/picker-videos.png"><img src="docs/images/picker-videos.png" width="48%" alt="Video grid with thumbnails and the header Preview action"></a>
 </p>
 
 <p align="center">
-  <sub>Photo and video selection &nbsp;·&nbsp; Video thumbnails &nbsp;·&nbsp; Android 14 partial access</sub>
+  <a href="docs/images/picker-source.png"><img src="docs/images/picker-source.png" width="48%" alt="Camera and system picker source sheet without a file option"></a>
+  <a href="docs/images/picker-permission.png"><img src="docs/images/picker-permission.png" width="48%" alt="Android 14 partial media access"></a>
+</p>
+
+<p align="center">
+  <sub>Photo and video selection &nbsp;·&nbsp; Capture sources &nbsp;·&nbsp; Android 14 partial access</sub>
 </p>
 
 [中文说明](README.zh-CN.md)
@@ -36,7 +40,7 @@ selected-only multi-item preview.
 - Coil image loading with placeholders and crossfade.
 - Custom bounded-concurrency video thumbnail loader with a disk cache.
 - Selected-only preview:
-  - tap a selected thumbnail or the text-only **Preview** action in the header to open it;
+  - tap a selected thumbnail or the eye-icon **Preview** action in the header to open it;
   - single taps on the grid only select or deselect;
   - images support pinch-to-zoom;
   - videos autoplay only for the visible page;
@@ -70,7 +74,7 @@ dependencyResolutionManagement {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.mzq1993:compose-media-picker:v0.1.1")
+    implementation("com.github.mzq1993:compose-media-picker:v0.1.2")
 }
 ```
 
@@ -202,7 +206,7 @@ scoped storage.
 - A single tap on a media tile only changes selection. It never opens preview.
 - A single tap on the top-right selection control only changes selection.
 - Preview is available only after at least one item is selected.
-- The header's text-only **Preview** action and selected thumbnails open every selected item,
+- The header's eye-icon **Preview** action and selected thumbnails open every selected item,
   independent of the current tab.
 - Preview controls use a close action on the left and the selection toggle on the right.
 - There are no bottom previous/next controls. Swipe horizontally through the selected items.
