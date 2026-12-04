@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="media_picker_files"
+        path="media_picker/" />
+    <cache-path
+        name="media_picker_cache"
+        path="media_picker/" />
+</paths>
